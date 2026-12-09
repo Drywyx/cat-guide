@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ea">
+  <meta name="description" content="从品种、地区与生存特征认识猫咪。">
+  <title>猫咪图鉴 · Feline Field Notes</title>
+  <link rel="preconnect" href="https://cfa.org">
+  <link rel="stylesheet" href="styles.css">
+  <script src="cats-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="猫咪图鉴首页">
+      <span class="brand-mark" aria-hidden="true">猫</span>
+      <span>猫咪图鉴<small>FELINE FIELD NOTES</small></span>
+    </a>
+    <nav class="top-links" aria-label="主导航">
+      <a href="#catalog">品种图鉴</a>
+      <a href="#about">认识猫咪</a>
+    </nav>
+    <a class="top-cta" href="#catalog">开始探索 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A FIELD GUIDE TO CATS</p>
+        <h1 id="hero-title">每一种猫，<br><em>都有自己的</em>生存故事。</h1>
+        <p class="hero-intro">从家猫的日常本能，到不同地域孕育出的独特品种。循着外形、性格与栖居线索，认识猫咪多样而真实的一面。</p>
+        <a class="button button-dark" href="#catalog">探索猫咪图鉴 <span aria-hidden="true">↓</span></a>
+        <div class="hero-note"><span class="note-icon">✳</span> 品种描述是群体倾向，每只猫都是独立的个体。</div>
+      </div>
+      <div class="hero-art" aria-label="猫咪图鉴插画">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-sun"></div>
+        <div class="hero-cat"><span class="cat-ear ear-left"></span><span class="cat-ear ear-right"></span><span class="cat-face">·ᴗ·</span><span class="cat-whiskers whiskers-left"></span><span class="cat-whiskers whiskers-right"></span></div>
+        <span class="art-label label-top">FELIS CATUS</span>
+        <span class="art-label label-bottom">观察 · 理解 · 陪伴</span>
+        <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span>
+      </div>
+      <div class="hero-bottom"><span>01 — 认识猫科家族</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="about">
+      <div class="section-kicker">01 / THE SHARED INSTINCT</div>
+      <div class="intro-main">
+        <div>
+          <h2>不论来自哪里，<br>猫咪都共享着一些<span class="accent">天性。</span></h2>
+          <p class="intro-lead">品种塑造外貌的线索，却不能定义一只猫的全部。它们保留着共同的感官、行为与需求。</p>
+        </div>
+        <div class="trait-grid">
+          <article class="trait-card"><span class="trait-number">01</span><span class="trait-icon">◉</span><h3>敏锐感知</h3><p>灵敏的听觉、嗅觉与夜间视力，帮助它们捕捉环境里细微的变化。</p></article>
+          <article class="trait-card"><span class="trait-number">02</span><span class="trait-icon">⌁</span><h3>捕猎序列</h3><p>观察、潜伏、追逐和扑击是普遍的游戏本能，不等同于适合野外生活。</p></article>
+          <article class="trait-card"><span class="trait-number">03</span><span class="trait-icon">⌂</span><h3>领地与安全</h3><p>熟悉的气味、可躲藏的角落和高处空间，能帮助猫咪建立安全感。</p></article>
+          <article class="trait-card"><span class="trait-number">04</span><span class="trait-icon">♡</span><h3>个体差异</h3><p>经历、健康、年龄与社会化，往往比品种更能说明一只猫的性格。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog section-wrap" id="catalog">
+      <div class="catalog-heading">
+        <div>
+          <div class="section-kicker">02 / BREED INDEX</div>
+          <h2>寻找你的<span class="accent">猫咪线索</span></h2>
+          <p>按品种名称或大致分布地区搜索，点开卡片阅读表格中的详细特征。</p>
+        </div>
+        <div class="catalog-count"><strong id="total-count">—</strong><span>条图鉴记录</span></div>
+      </div>
+
+      <div class="search-panel">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="搜索猫咪品种、地区或特征…" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </label>
+        <label class="region-select-wrap">
+          <span class="sr-only">按分布地区筛选</span>
+          <select id="region-filter">
+            <option value="">所有地区</option>
+          </select>
+        </label>
+      </div>
+      <div class="filter-row">
+        <div class="chips" id="region-chips" aria-label="快速按地区筛选"></div>
+        <span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="cat-grid" id="cat-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span>◌</span><h3>还没有找到这只猫</h3><p>试试其他品种名称、特征或地区关键词。</p>
+        <button class="button button-outline" id="clear-search">清除筛选</button>
+      </div>
+      <div class="source-note"><span>资料说明</span> 分布地区表示品种的历史来源或主要形成区域，不代表当前只分布于该地。认可状态因猫协规则而异；性格与捕猎描述仅为群体倾向。</div>
+    </section>
+
+    <section class="care-strip">
+      <div class="care-symbol">✳</div>
+      <div><p class="eyebrow">A GENTLE REMINDER</p><h2>了解它的天性，也尊重它的边界。</h2><p>无论品种与毛长，请提供安全的室内空间、充足饮水、可躲藏的地方与规律的互动。野外生存能力不代表适合放养。</p></div>
+      <a href="#about" class="care-link">回到共同特征 <span>↑</span></a>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">猫</span><span>猫咪图鉴<small>FELINE FIELD NOTES</small></span></a><span>一份关于猫咪品种与生存特征的阅读笔记</span><a href="猫咪品种与生存特征图鉴.md">查看资料来源 ↗</a></footer>
+
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <button class="dialog-close" id="dialog-close" aria-label="关闭详情">×</button>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>
